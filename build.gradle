@@ -1,0 +1,50 @@
+// build.gradle (CORREGIDO Y COMPLETO)
+
+// ===============================================================
+// PLUGINS: Le dan superpoderes de Spring Boot a tu proyecto
+// ===============================================================
+plugins {
+    id 'java'
+    // ESTE ES EL PLUGIN MÁS IMPORTANTE: Hace que sea un proyecto Spring Boot
+    id 'org.springframework.boot' version '3.2.0' // Puedes usar una versión más reciente si quieres
+    // Gestiona las versiones de las dependencias de Spring automáticamente
+    id 'io.spring.dependency-management' version '1.1.4'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+// ===============================================================
+// DEPENDENCIAS
+// ===============================================================
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    // ESTA ES LA DEPENDENCIA QUE FALTABA PARA JPA
+    // Contiene EntityManagerFactory, JpaRepository, etc.
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // Esta ya la tenías, y es necesaria también
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'
+
+// El driver de PostgreSQL
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Pruebas
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+}
+
+test {
+    useJUnitPlatform()
+}
